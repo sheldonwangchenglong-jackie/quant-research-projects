@@ -1,0 +1,230 @@
+# 量化项目配置文件
+# 作者：王成龙 (Chenglong Wang)
+# 创建时间：2026-03-05
+
+# 项目概览
+projects:
+  # 项目1: GAT多因子Alpha策略
+  gat_multi_factor_alpha:
+    name: "GAT多因子Alpha策略"
+    description: "基于图注意力网络的多因子股票Alpha策略"
+    type: "机器学习/深度学习"
+    status: "开发中"
+    priority: 1
+    tech_stack:
+      - Python
+      - PyTorch
+      - PyTorch Geometric
+      - NumPy
+      - Pandas
+      - Scikit-learn
+    metrics:
+      - 年化收益率
+      - 夏普比率
+      - 最大回撤
+      - 索提诺比率
+    data_requirements:
+      - 股票价格数据
+      - 多因子数据
+      - 市场数据
+    output_files:
+      - train.py
+      - gat_model.pth
+      - backtest_results.csv
+      - gat_analysis.png
+
+  # 项目2: 亚式期权蒙特卡洛定价
+  asian_option_monte_carlo:
+    name: "亚式期权蒙特卡洛定价"
+    description: "使用蒙特卡洛模拟为亚式期权定价，支持多种平均类型和方差减少技术"
+    type: "金融工程/量化金融"
+    status: "开发中"
+    priority: 2
+    tech_stack:
+      - Python
+      - NumPy
+      - SciPy
+      - Pandas
+      - Matplotlib
+    metrics:
+      - 期权价格
+      - 标准误差
+      - 希腊字母
+      - VaR/CVaR
+    data_requirements:
+      - 期权参数
+      - 市场数据
+    output_files:
+      - pricing.py
+      - option_analysis.png
+      - risk_report.csv
+
+  # 项目3: 深度强化学习期货执行
+  deep_rl_futures_execution:
+    name: "深度强化学习期货执行"
+    description: "使用近端策略优化（PPO）算法优化期货执行策略"
+    type: "强化学习/交易执行"
+    status: "开发中"
+    priority: 3
+    tech_stack:
+      - Python
+      - PyTorch
+      - Gymnasium
+      - NumPy
+      - Pandas
+    metrics:
+      - 执行成本
+      - VWAP偏差
+      - 市场影响
+      - 库存风险
+    data_requirements:
+      - 期货价格数据
+      - 市场微观结构数据
+    output_files:
+      - train_ppo.py
+      - rl_model.pth
+      - execution_analysis.png
+      - performance_metrics.csv
+
+# 通用配置
+common:
+  random_seed: 42
+  data_directory: "./data"
+  results_directory: "./results"
+  logs_directory: "./logs"
+  visualization:
+    style: "seaborn"
+    color_palette: "viridis"
+    figure_size: [12, 8]
+    dpi: 150
+
+# 回测配置
+backtest:
+  initial_capital: 1000000
+  transaction_cost: 0.001
+  slippage: 0.0005
+  benchmark: "沪深300"
+  risk_free_rate: 0.03
+
+# 蒙特卡洛配置
+monte_carlo:
+  default_paths: 100000
+  default_steps: 252
+  variance_reduction:
+    - antithetic_variates
+    - control_variates
+    - importance_sampling
+  confidence_level: 0.95
+
+# 强化学习配置
+reinforcement_learning:
+  algorithm: "PPO"
+  training_episodes: 1000
+  batch_size: 64
+  learning_rate:
+    actor: 0.0003
+    critic: 0.001
+  discount_factor: 0.99
+  entropy_coefficient: 0.01
+
+# 风险管理配置
+risk_management:
+  var_confidence_level: 0.95
+  stress_test_scenarios:
+    market_crash:
+      volatility_multiplier: 3.0
+      price_change: -0.2
+    high_volatility:
+      volatility_multiplier: 2.0
+      price_change: 0.0
+    low_volatility:
+      volatility_multiplier: 0.5
+      price_change: 0.05
+  position_limits:
+    max_position_size: 0.1  # 最大仓位比例
+    max_leverage: 3.0
+    stop_loss: 0.05  # 止损比例
+
+# 数据源配置
+data_sources:
+  stock_data:
+    - source: "Tushare"
+      api_key: "${TUSHARE_API_KEY}"
+    - source: "Baostock"
+    - source: "本地CSV文件"
+  futures_data:
+    - source: "CTP"
+    - source: "本地数据库"
+  option_data:
+    - source: "Wind"
+    - source: "本地CSV文件"
+
+# 性能指标阈值
+performance_thresholds:
+  sharpe_ratio: 1.0
+  max_drawdown: 0.15
+  annual_return: 0.10
+  sortino_ratio: 1.5
+  win_rate: 0.55
+  profit_factor: 1.5
+
+# 开发计划
+development_plan:
+  phase_1:
+    name: "基础框架搭建"
+    duration: "2周"
+    tasks:
+      - "项目结构设计"
+      - "基础代码实现"
+      - "数据接口开发"
+    completion: 0.8
+  phase_2:
+    name: "算法优化"
+    duration: "3周"
+    tasks:
+      - "模型调优"
+      - "回测框架完善"
+      - "风险管理模块"
+    completion: 0.3
+  phase_3:
+    name: "系统集成"
+    duration: "2周"
+    tasks:
+      - "系统测试"
+      - "性能优化"
+      - "文档编写"
+    completion: 0.0
+
+# 依赖包
+dependencies:
+  core:
+    - numpy>=1.21.0
+    - pandas>=1.3.0
+    - scipy>=1.7.0
+    - matplotlib>=3.4.0
+    - seaborn>=0.11.0
+  machine_learning:
+    - torch>=1.9.0
+    - torch-geometric>=2.0.0
+    - scikit-learn>=0.24.0
+  reinforcement_learning:
+    - gymnasium>=0.28.0
+    - stable-baselines3>=1.6.0
+  data_processing:
+    - tqdm>=4.62.0
+    - pyarrow>=6.0.0
+    - h5py>=3.6.0
+
+# 环境变量
+environment_variables:
+  TUSHARE_API_KEY: "请在此处填写Tushare API密钥"
+  WIND_API_KEY: "请在此处填写Wind API密钥"
+  DATA_PATH: "./data"
+  LOG_LEVEL: "INFO"
+
+# 版本信息
+version: "1.0.0"
+last_updated: "2026-03-05"
+author: "王成龙 (Chenglong Wang)"
+contact: "chenglong.wang@example.com"
+license: "MIT"
